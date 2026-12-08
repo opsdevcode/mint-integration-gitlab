@@ -79,9 +79,9 @@ jobs:
             python -m venv "${root}/venv"
             "${root}/venv/bin/python" -m pip install --no-cache-dir --upgrade pip
             "${root}/venv/bin/python" -m pip install --no-cache-dir "${artifact}"
-            "${root}/venv/bin/python" -c "from importlib.metadata import version; assert version('mint-integration-github') == '${PEP440}', version('mint-integration-github')"
-            "${root}/venv/bin/python" -c "from implementation.reference_server import EXECUTION_SUPPORT, IDENTITY; assert IDENTITY == 'repo.github.plan'; assert EXECUTION_SUPPORT == 'fake'"
-            test -x "${root}/venv/bin/mint-integration-github"
+            "${root}/venv/bin/python" -c "from importlib.metadata import version; assert version('mint-integration-gitlab') == '${PEP440}', version('mint-integration-gitlab')"
+            "${root}/venv/bin/python" -c "from implementation.reference_server import EXECUTION_SUPPORT, IDENTITY; assert IDENTITY == 'repo.gitlab.plan'; assert EXECUTION_SUPPORT == 'fake'"
+            test -x "${root}/venv/bin/mint-integration-gitlab"
             rm -rf "${root}"
           }
           smoke "$(find dist -maxdepth 1 -name '*.tar.gz')"
@@ -98,15 +98,15 @@ jobs:
         with:
           path: dist
           format: spdx-json
-          artifact-name: mint-integration-github.spdx.json
-          output-file: dist/mint-integration-github.spdx.json
+          artifact-name: mint-integration-gitlab.spdx.json
+          output-file: dist/mint-integration-gitlab.spdx.json
           upload-artifact: true
           upload-release-assets: false
 
       - name: Upload once-built artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: mint-integration-github-dist
+          name: mint-integration-gitlab-dist
           path: dist/**
           if-no-files-found: error
           retention-days: 14
@@ -121,7 +121,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: mint-integration-github-dist
+          name: mint-integration-gitlab-dist
           path: dist
 
       - name: Attest release artifacts
@@ -158,7 +158,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: mint-integration-github-dist
+          name: mint-integration-gitlab-dist
           path: dist
 
       - name: Isolate the same tested wheel and sdist

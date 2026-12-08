@@ -3,8 +3,8 @@
   "packages": {
     ".": {
       "release-type": "python",
-      "package-name": "mint-integration-github",
-      "component": "mint-integration-github",
+      "package-name": "mint-integration-gitlab",
+      "component": "mint-integration-gitlab",
       "include-v-in-tag": true,
       "include-component-in-tag": false,
       "prerelease": true,

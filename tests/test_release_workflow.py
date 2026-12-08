@@ -30,12 +30,12 @@ def test_release_train_uses_conventional_semver_release_prs() -> None:
     assert "branches:" in TRAIN and "- main" in TRAIN
     assert "googleapis/release-please-action@" in TRAIN
     assert "actions/create-github-app-token@" in TRAIN
-    assert "repositories: mint-integration-github" in TRAIN
+    assert "repositories: mint-integration-gitlab" in TRAIN
     assert "permission-contents: write" in TRAIN
     assert "permission-pull-requests: write" in TRAIN
     assert "permission-issues:" not in TRAIN
     assert package["release-type"] == "python"
-    assert package["package-name"] == "mint-integration-github"
+    assert package["package-name"] == "mint-integration-gitlab"
     assert package["versioning-strategy"] == "prerelease"
     assert package["prerelease"] is True
     assert package["prerelease-type"] == "alpha"

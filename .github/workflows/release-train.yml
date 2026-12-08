@@ -27,7 +27,7 @@ jobs:
           app-id: "4504660"
           private-key: ${{ secrets.REPAVE_GITHUB_APP_PRIVATE_KEY }}
           owner: opsdevcode
-          repositories: mint-integration-github
+          repositories: mint-integration-gitlab
           permission-contents: write
           permission-metadata: read
           permission-pull-requests: write

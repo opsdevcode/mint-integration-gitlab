@@ -25,6 +25,7 @@ jobs:
 
   github-assets:
     name: GitHub Release assets
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -38,7 +39,7 @@ jobs:
           WHEEL=mint_integration_gitlab-0.1.0a1-py3-none-any.whl
           EXPECTED_WHEEL=a1e1c0be20cc3a633fc1b8de470fe43cb3fb028671bae7291db42c61594a0c4b
           EXPECTED_MANIFEST=9f3c7527fb719fb8f3c461e09be3f5fa7227034468f4ea3ade2cb8e382698027
-          pip install --no-cache-dir build
+          pip install --no-cache-dir "build==1.2.2"
           python -m build --wheel
           actual_wheel=$(shasum -a 256 "dist/${WHEEL}" | awk '{print $1}')
           test "${actual_wheel}" = "${EXPECTED_WHEEL}"
