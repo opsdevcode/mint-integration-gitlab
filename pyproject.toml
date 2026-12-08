@@ -1,6 +1,6 @@
 [project]
 name = "mint-integration-gitlab"
-version = "0.1.0-alpha.1"
+version = "0.1.1-alpha.1"
 description = "Mint plan-only repo.gitlab.plan integration. Snapshots in; no GitLab API I/O."
 readme = "README.md"
 license = { text = "Apache-2.0" }
