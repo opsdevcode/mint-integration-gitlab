@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install --no-cache-dir -e ".[dev]"
+      - name: Conformance
+        run: python scripts/run_conformance.py
+      - name: Tests
+        run: python -m pytest -q --strict-markers
+
+  github-assets:
+    name: GitHub Release assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Build wheel and verify recorded digests
+        run: |
+          set -euo pipefail
+          TAG=v0.1.0-alpha.1
+          WHEEL=mint_integration_gitlab-0.1.0a1-py3-none-any.whl
+          EXPECTED_WHEEL=fd28d528e7270d5c8c85ab6164449cfe2f7b622d4d1a04d99d85602f3865dc0c
+          EXPECTED_MANIFEST=2040cdb01f68abc14238f932cb8cff69c83ff54451dfd921f21cd9b283c5ff3f
+          pip install --no-cache-dir build
+          python -m build --wheel
+          actual_wheel=$(shasum -a 256 "dist/${WHEEL}" | awk '{print $1}')
+          test "${actual_wheel}" = "${EXPECTED_WHEEL}"
+          actual_manifest=$(shasum -a 256 mint-integration.json | awk '{print $1}')
+          test "${actual_manifest}" = "${EXPECTED_MANIFEST}"
+          python -m venv /tmp/mint-gitlab-wheel
+          /tmp/mint-gitlab-wheel/bin/pip install --no-cache-dir --no-index "./dist/${WHEEL}"
+          /tmp/mint-gitlab-wheel/bin/python -c "from importlib.metadata import version; assert version('mint-integration-gitlab') == '0.1.0a1'"
+          echo "recorded wheel digest ${EXPECTED_WHEEL} matches dist/${WHEEL} for ${TAG}"
