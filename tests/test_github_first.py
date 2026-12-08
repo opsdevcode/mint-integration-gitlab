@@ -7,8 +7,8 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 CI = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
 MANIFEST = (ROOT / "mint-integration.json").read_text(encoding="utf-8")
 
-WHEEL = "sha256:fd28d528e7270d5c8c85ab6164449cfe2f7b622d4d1a04d99d85602f3865dc0c"
-JSON = "sha256:2040cdb01f68abc14238f932cb8cff69c83ff54451dfd921f21cd9b283c5ff3f"
+WHEEL = "sha256:a1e1c0be20cc3a633fc1b8de470fe43cb3fb028671bae7291db42c61594a0c4b"
+JSON = "sha256:9f3c7527fb719fb8f3c461e09be3f5fa7227034468f4ea3ade2cb8e382698027"
 
 
 def test_readme_is_github_first() -> None:

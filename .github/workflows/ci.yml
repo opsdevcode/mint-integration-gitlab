@@ -36,8 +36,8 @@ jobs:
           set -euo pipefail
           TAG=v0.1.0-alpha.1
           WHEEL=mint_integration_gitlab-0.1.0a1-py3-none-any.whl
-          EXPECTED_WHEEL=fd28d528e7270d5c8c85ab6164449cfe2f7b622d4d1a04d99d85602f3865dc0c
-          EXPECTED_MANIFEST=2040cdb01f68abc14238f932cb8cff69c83ff54451dfd921f21cd9b283c5ff3f
+          EXPECTED_WHEEL=a1e1c0be20cc3a633fc1b8de470fe43cb3fb028671bae7291db42c61594a0c4b
+          EXPECTED_MANIFEST=9f3c7527fb719fb8f3c461e09be3f5fa7227034468f4ea3ade2cb8e382698027
           pip install --no-cache-dir build
           python -m build --wheel
           actual_wheel=$(shasum -a 256 "dist/${WHEEL}" | awk '{print $1}')
